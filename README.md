@@ -4,12 +4,22 @@
 
 ## Install
 
-Portable agent-plugins.org format plugin. Point Cline at this repository (clone or reference the plugin path per your Cline version's plugin settings), or use the MCP server directly in `cline_mcp_settings.json`:
+**Cline CLI** — install as a plugin (registers the MCP server automatically):
+
+```bash
+cline plugin install https://github.com/terry2010/cline-free-search
+```
+
+**Cline VS Code extension / manual** — add to `cline_mcp_settings.json`:
 
 ```json
 {
   "mcpServers": {
-    "free-search": { "command": "npx", "args": ["-y", "free-mcp-search"] }
+    "free-search": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "free-mcp-search"]
+    }
   }
 }
 ```
