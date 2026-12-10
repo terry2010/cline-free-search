@@ -26,7 +26,7 @@ First run downloads the package (may take 30-60s). Any output mentioning search/
 
 **Cline CLI** (preferred):
 ```bash
-cline mcp install free-search -- npx -y free-mcp-search
+cline mcp install free-search --yes -- npx -y free-mcp-search
 ```
 
 **Cline VS Code extension** — open the MCP Servers configuration file (Cline settings → MCP Servers → Configure) and add:
