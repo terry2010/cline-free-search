@@ -2,6 +2,8 @@
 
 **Zero-config web search for Cline.** 25 keyless engines with failure-aware fallback, cross-engine consensus verification, page fetching, and live engine health probes. No API key. No account. Works with any model. *(Unofficial community plugin, not affiliated with Cline.)*
 
+> **AI agents**: see [llms-install.md](llms-install.md) for tested autonomous install instructions.
+
 ## Install
 
 **Cline CLI** — install as a plugin (registers the MCP server automatically):
