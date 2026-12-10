@@ -1,0 +1,28 @@
+# cline-free-search
+
+> Cline plugin for keyless multi-engine web search — free search/fetch/probe tools, no API keys. Part of the free-search family.
+
+In plain words: this plugin gives the Cline coding agent free web search across 25 keyless engines with automatic failover.
+
+## Install
+
+- `cline plugin install terry2010/cline-free-search` — automatically syncs the MCP server into cline's config
+
+## Use
+
+- Tools: `search`, `fetch`, `probe` over MCP
+- Zero configuration beyond the install — no keys, no accounts
+
+## Key facts
+
+- 25 keyless engines; engines that soft-block or rate-limit cool down automatically
+- Fan-out mode (`all=true` / engine "all") queries several engines at once and ranks consensus results first
+- Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
+- Live per-engine health probe built in — ask the agent which search engines are alive in your network
+- Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
+
+## Family links
+
+- https://github.com/terry2010/free-mcp-search — stdio MCP server shell
+- https://github.com/terry2010/free-search-core — shared engine-chain library
+- https://github.com/terry2010/free-search-cli — terminal CLI shell
