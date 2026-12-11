@@ -10,7 +10,7 @@ In plain words: this plugin gives the Cline coding agent free web search across 
 
 ## Use
 
-- Tools: `free_search`, `free_fetch`, `free_search_test` over MCP
+- Tools: `search`, `fetch`, `probe` over MCP (wire names via FS_TOOL_* env; rendered `free-search__<tool>`)
 - Zero configuration beyond the install — no keys, no accounts
 
 ## Key facts

@@ -28,6 +28,10 @@ First run downloads the package (may take 30-60s). Any output mentioning search/
 ```bash
 cline mcp install free-search --yes -- npx -y free-mcp-search
 ```
+Then add the env override to the generated server entry so wire names match the plugin (`search`/`fetch`/`probe`):
+```json
+"env": { "FS_TOOL_SEARCH": "search", "FS_TOOL_FETCH": "fetch", "FS_TOOL_PROBE": "probe" }
+```
 
 **Cline VS Code extension** — open the MCP Servers configuration file (Cline settings → MCP Servers → Configure) and add:
 
@@ -37,7 +41,12 @@ cline mcp install free-search --yes -- npx -y free-mcp-search
     "free-search": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "free-mcp-search"]
+      "args": ["-y", "free-mcp-search"],
+      "env": {
+        "FS_TOOL_SEARCH": "search",
+        "FS_TOOL_FETCH": "fetch",
+        "FS_TOOL_PROBE": "probe"
+      }
     }
   }
 }
