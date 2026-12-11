@@ -1,6 +1,6 @@
 # free-search for Cline
 
-[![npm](https://img.shields.io/npm/v/free-mcp-search?label=mcp%20server)](https://www.npmjs.com/package/free-mcp-search)
+[![npm](https://img.shields.io/npm/v/@free-search/mcp?label=mcp%20server)](https://www.npmjs.com/package/@free-search/mcp)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
 [![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
@@ -26,13 +26,13 @@ cline plugin install https://github.com/terry2010/cline-free-search
     "free-search": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "free-mcp-search"]
+      "args": ["-y", "@free-search/mcp"]
     }
   }
 }
 ```
 
-Requires Node.js — the MCP server runs via `npx -y free-mcp-search`. Then `/mcp` should show `plugin:free-search:free-search` connected.
+Requires Node.js — the MCP server runs via `npx -y @free-search/mcp` (canonical shell). Then `/mcp` should show `plugin:free-search:free-search` connected.
 
 ## What you get
 

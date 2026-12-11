@@ -17,16 +17,16 @@ If this fails, tell the user Node.js is required and stop.
 ## Step 2 — verify the MCP server runs
 
 ```bash
-npx -y free-mcp-search@latest --help 2>&1 | head -5
+npx -y @free-search/mcp@latest log status
 ```
 
-First run downloads the package (may take 30-60s). Any output mentioning search/fetch/probe or usage means success. Do not proceed on network errors — report them instead.
+First run downloads the package (may take 30-60s). Expected output starts with `debug log: OFF (default)` and exits cleanly — do NOT run the bare command with no arguments (that starts the stdio MCP server and blocks). On network errors, report them instead of proceeding.
 
 ## Step 3 — install in Cline
 
 **Cline CLI** (preferred):
 ```bash
-cline mcp install free-search --yes -- npx -y free-mcp-search
+cline mcp install free-search --yes -- npx -y @free-search/mcp
 ```
 Then add the env override to the generated server entry so wire names match the plugin (`search`/`fetch`/`probe`):
 ```json
@@ -41,7 +41,7 @@ Then add the env override to the generated server entry so wire names match the 
     "free-search": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "free-mcp-search"],
+      "args": ["-y", "@free-search/mcp"],
       "env": {
         "FS_TOOL_SEARCH": "search",
         "FS_TOOL_FETCH": "fetch",

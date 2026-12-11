@@ -1,5 +1,5 @@
 // free-search for Cline — keyless multi-engine web search.
-// Registers the free-mcp-search MCP server (25 keyless engines, failure-aware
+// Registers the @free-search/mcp MCP server (25 keyless engines, failure-aware
 // fallback, consensus fan-out, page fetch, live engine probes).
 export default {
   name: "free-search",
@@ -7,7 +7,7 @@ export default {
   setup(api) {
     api.registerMcpServer({
       name: "free-search",
-      transport: { type: "stdio", command: "npx", args: ["-y", "free-mcp-search"] },
+      transport: { type: "stdio", command: "npx", args: ["-y", "@free-search/mcp"] },
     })
   },
 }
