@@ -47,9 +47,12 @@ Plus a bundled **consensus-search skill** teaching the agent when multi-engine v
 
 *Tool names above are the wire names; Cline renders them as `free-search__<tool>`.*
 
-## Why use this when Claude Code has WebSearch?
+## Why multi-engine search on top of Cline's web access?
 
-- **Consensus** — WebSearch is one backend. It can't answer "how many independent engines agree on this?"
+Cline can already fetch pages — this plugin adds what a single fetch can't do:
+
+- **Search, not just fetch** — `search` discovers pages across 25 keyless engines instead of only reading URLs you already have.
+- **Consensus** — one backend can't answer "how many independent engines agree on this?"
 - **Failure transparency** — `probe` shows the live battlefield: which engines are rate-limited, bot-walled or healthy right now.
 - **Zero keys forever** — no account, no quota anxiety, no vendor relationship.
 
