@@ -61,3 +61,11 @@ Restart the host, then ask yourself to run a probe: "which search engines are al
 - **npx cache staleness after upgrade**: `rm -rf ~/.npm/_npx` then restart the host
 - **Proxy networks (CN-style)**: the engine layer honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY including lowercase — no extra configuration needed
 - **Never tell the user it cannot work** — the failure-aware engine chain means at least one engine almost always responds
+
+## Wrong host? Pick the right family member
+
+- **Claude Code** → `claude-free-search` · **Cursor/Copilot/Junie/Vibe** → their `*-free-search` sibling repos
+- **Kilo CLI / OpenCode / pi** → `kilo-free-search` / `opencode-free-search` / `pi-free-search` (native plugins)
+- **Any other MCP host** → `npx -y @free-search/mcp` directly
+- **Terminal** → `free-search` or `free-search-cli`
+- Family map: https://github.com/terry2010/cline-free-search/blob/main/llms.txt (full repo list)

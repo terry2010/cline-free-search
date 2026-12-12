@@ -4,25 +4,56 @@
 
 In plain words: this plugin gives the Cline coding agent free web search across 25 keyless engines with automatic failover.
 
+## Which package?
+
+This repo is the **Cline** integration — it wraps the canonical MCP shell `@free-search/mcp` (every family host plugin does). Pick by host:
+
+- **Cline (CLI or VS Code extension)** → this repo: `cline plugin install https://github.com/terry2010/cline-free-search`
+- **Claude Code** → `claude-free-search` (flagship plugin repo, also feeds Codex/Grok marketplaces)
+- **Cursor / Copilot / Junie / Vibe** → their sibling repos under github.com/terry2010/*-free-search
+- **Kilo CLI / OpenCode / pi** → `kilo-free-search` / `opencode-free-search` / `pi-free-search` (native in-process plugins, no MCP)
+- **Any other MCP host** → configure `npx -y @free-search/mcp` directly, or use the `free-search` / `free-search-cli` CLI which also has `--mcp` mode
+
+## Tool names on the wire
+
+This plugin deliberately exposes **bare names** `search` / `fetch` / `probe` via `FS_TOOL_*` env overrides — Cline namespaces tools per server anyway (`free-search__search`), so bare names read cleanly. Other family hosts use different regimes: the MCP shells default to `free_search`/`free_fetch`/`free_search_test`, the web_* shells use `web_search`/`web_fetch`/`web_search_test`, and Claude Code keeps its own `web_*` set. Same engine layer underneath — only the exposed names differ.
+
 ## Install
 
-- `cline plugin install terry2010/cline-free-search` — automatically syncs the MCP server into cline's config
+- `cline plugin install https://github.com/terry2010/cline-free-search` — automatically syncs the MCP server into cline's config
+- Manual: add the `mcpServers.free-search` entry from README.md (or mcp.json) to `cline_mcp_settings.json`
+- Pin policy: floating `@free-search/mcp` (no version) tracks shell updates automatically; pin `@x.y.z` for a frozen snapshot
 
 ## Use
 
 - Tools: `search`, `fetch`, `probe` over MCP (wire names via FS_TOOL_* env; rendered `free-search__<tool>`)
+- `search` args: `query` (required), `engine` (pin one id or `"all"` for consensus fan-out), `maxResults` 1-30
 - Zero configuration beyond the install — no keys, no accounts
 
 ## Key facts
 
 - 25 keyless engines; engines that soft-block or rate-limit cool down automatically
-- Fan-out mode (`all=true` / engine "all") queries several engines at once and ranks consensus results first
+- Fan-out mode (`engine:"all"`) queries every healthy engine at once and ranks consensus results first — heavy weapon, use sparingly
 - Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
+- Local debug log (JSONL evidence): `npx -y @free-search/mcp log status|on|off` or `{"debugLog": true}` in `~/.free-search/config.json`
 - Live per-engine health probe built in — ask the agent which search engines are alive in your network
 - Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
 
 ## Family links
 
-- https://github.com/terry2010/free-search-mcp — canonical stdio MCP server shell (@free-search/mcp)
-- https://github.com/terry2010/free-search-core — shared engine-chain library
-- https://github.com/terry2010/free-search-cli — terminal CLI shell
+- https://github.com/terry2010/cline-free-search — this repo
+- https://github.com/terry2010/free-search — flagship CLI + `--mcp`
+- https://github.com/terry2010/free-search-cli · free-web-search — CLI twins
+- https://github.com/terry2010/free-search-core — shared engine-chain library (single source of truth)
+- https://github.com/terry2010/free-search-mcp — canonical MCP shell `@free-search/mcp` (this plugin wraps it)
+- https://github.com/terry2010/free-mcp-search — unscoped MCP shell alias
+- https://github.com/terry2010/websearch-mcp — `@websearch/mcp` / `@websearch/cli` web_* shells
+- https://github.com/terry2010/claude-free-search — flagship host plugin (Claude Code + Codex/Grok marketplaces)
+- https://github.com/terry2010/copilot-free-search · junie-free-search · cursor-free-search · vibe-free-search — other host integrations
+- https://github.com/terry2010/kilo-free-search · opencode-free-search · pi-free-search — native in-process plugins
+
+## Links
+
+- README: https://github.com/terry2010/cline-free-search#readme
+- Install guide for agents: https://github.com/terry2010/cline-free-search/blob/main/llms-install.md
+- Issues: https://github.com/terry2010/cline-free-search/issues
